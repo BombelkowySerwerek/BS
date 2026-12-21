@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serwer Minecraft Linggango</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+        /* Minecraftowa pikselowa czcionka dla nagłówków i przycisków */
+        h1, h2, h3, .font-mc {
+            font-family: 'Silkscreen', monospace;
+            letter-spacing: -0.02em;
+        }
+        /* Blokowa siatka w tle (subtelny motyw sześcianów/pikseli) */
+        .bg-grid {
+            background-size: 32px 32px;
+            background-image:
+                linear-gradient(to right, rgba(249, 115, 22, 0.06) 2px, transparent 2px),
+                linear-gradient(to bottom, rgba(249, 115, 22, 0.06) 2px, transparent 2px);
+        }
+        /* Obrazek w tle (ustawiany w CONFIG) */
+        .bg-custom-image {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        /* Blokowy przycisk w stylu Minecraft 3D */
+        .mc-btn {
+            border-radius: 0px !important;
+            box-shadow: inset 0 -4px 0 0 rgba(0, 0, 0, 0.35), inset 0 2px 0 0 rgba(255, 255, 255, 0.25);
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+        }
+        .mc-btn:active {
+            transform: translateY(2px);
+            box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+        }
+        /* Blokowa karta / kontener w stylu ekwipunku Minecraft */
+        .mc-panel {
+            border-radius: 0px !important;
+            border: 2px solid #334155;
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 0.45);
+        }
+        .mc-panel:hover {
+            border-color: #f97316;
+        }
+        /* Kanciasty wygląd wszystkich ikon i badge'y */
+        .mc-slot {
+            border-radius: 0px !important;
+            border: 2px solid #475569;
+            background: rgba(15, 23, 42, 0.85);
+            box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-grid antialiased selection:bg-orange-500/30 selection:text-orange-200">
+
+    <!-- ===================================================================== -->
+    <!-- KONFIGURACJA STRONY - EDYTUJ TYLKO PONIŻSZE DANE W SKRYPCIE NA DOLE   -->
+    <!-- ===================================================================== -->
+
+    <!-- Nawigacja -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-950/90 backdrop-blur-md border-b-2 border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 bg-gradient-to-br from-orange-400 to-amber-600 border-2 border-orange-300/60 flex items-center justify-center shadow-[3px_3px_0_0_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform">
+                    <i data-lucide="box" class="w-5 h-5 text-slate-950"></i>
+                </div>
+                <span id="nav-server-name" class="font-mc font-bold text-base sm:text-lg tracking-tight text-white"></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#jak-zagrac" class="hover:text-orange-400 transition-colors">Jak zagrać?</a>
+                <a href="#platnosc" class="hover:text-orange-400 transition-colors">Dostęp</a>
+                <a href="#galeria" class="hover:text-orange-400 transition-colors">Galeria</a>
+                <a href="#mody" class="hover:text-orange-400 transition-colors">Paczka modów</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a id="nav-twitch-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="mc-btn inline-flex items-center gap-2 px-3.5 py-2 bg-slate-800 hover:bg-orange-600 border-2 border-slate-600 hover:border-orange-400 text-white text-xs sm:text-sm font-mc">
+                    <i data-lucide="twitch" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Twitch</span>
+                </a>
+                <a id="nav-tiktok-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="mc-btn inline-flex items-center gap-2 px-3.5 py-2 bg-orange-600 hover:bg-orange-500 border-2 border-orange-400 text-white text-xs sm:text-sm font-mc">
+                    <i data-lucide="music-2" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">TikTok</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sekcja Główna (Hero) -->
+    <header class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+        <!-- Ozdobne poświaty -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-500/15 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            <!-- Status / Wersja -->
+            <div class="mc-slot inline-flex items-center gap-2 px-4 py-1.5 text-xs font-mc text-orange-400 mb-6">
+                <span class="w-2.5 h-2.5 bg-orange-400 animate-pulse"></span>
+                <span id="hero-badge"></span>
+            </div>
+
+            <!-- Tytuł -->
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6 leading-snug drop-shadow-[4px_4px_0_rgba(0,0,0,0.8)]">
+                Witaj na <span id="hero-server-name" class="text-orange-400"></span>
+            </h1>
+
+            <!-- Opis -->
+            <p id="hero-description" class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed"></p>
+
+            <!-- Przyciski akcji & Kopiowanie IP -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
+                <button onclick="copyServerIP()"
+                        class="mc-panel w-full sm:w-auto flex-1 flex items-center justify-between gap-4 px-5 py-3.5 bg-slate-900/95 transition-all group">
+                    <div class="text-left">
+                        <span class="block text-[10px] font-mc uppercase tracking-wider text-slate-400">Adres IP serwera</span>
+                        <span id="hero-server-ip" class="font-mono text-base font-bold text-white group-hover:text-orange-300 transition-colors"></span>
+                    </div>
+                    <div class="mc-slot p-2 text-slate-300 group-hover:text-orange-400 transition-colors">
+                        <i data-lucide="copy" class="w-5 h-5"></i>
+                    </div>
+                </button>
+
+                <a id="hero-modpack-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="mc-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 bg-orange-500 hover:bg-orange-400 border-2 border-orange-300 text-slate-950 font-mc font-bold text-sm">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    <span>Pobierz paczkę</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sekcja: Jak zagrać? (Instrukcja) -->
+    <section id="jak-zagrac" class="py-16 sm:py-24 border-t border-slate-800/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Jak dołączyć do gry?</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Wystarczy kilka prostych kroków, aby rozpocząć przygodę.</p>
+            </div>
+
+            <!-- Kroki generowane dynamicznie z CONFIG -->
+            <div id="steps-container" class="grid grid-cols-1 sm:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Sekcja: Płatny dostęp i kod QR -->
+    <section id="platnosc" class="py-16 sm:py-24 border-t border-slate-800/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="mc-panel p-6 sm:p-10 bg-slate-900/85 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <!-- Opis i cena -->
+                <div class="flex-1 text-center md:text-left">
+                    <div class="mc-slot inline-flex items-center gap-2 px-3 py-1 text-[11px] font-mc text-orange-400 mb-4">
+                        <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+                        <span>Płatny dostęp</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Dostęp do serwera</h2>
+                    <p id="access-description" class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed"></p>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+                        <div class="mc-slot px-5 py-3 text-center">
+                            <span class="block text-[10px] font-mc uppercase tracking-wider text-slate-400">Cena dostępu</span>
+                            <span id="access-price" class="font-mc text-xl sm:text-2xl font-bold text-orange-400"></span>
+                        </div>
+                        <a id="payment-link-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="mc-btn inline-flex items-center justify-center gap-2 px-6 py-4 bg-orange-500 hover:bg-orange-400 border-2 border-orange-300 text-slate-950 font-mc font-bold text-sm">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            <span>Opłać dostęp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kod QR do płatności -->
+                <div class="flex flex-col items-center shrink-0">
+                    <div class="mc-slot p-3 bg-white">
+                        <img id="payment-qr-img" src="" alt="Kod QR do płatności"
+                             onerror="this.src='https://placehold.co/200x200/0f172a/f97316?text=Kod+QR'"
+                             class="w-40 h-40 sm:w-44 sm:h-44 object-contain">
+                    </div>
+                    <span class="font-mc text-[11px] text-slate-400 mt-3 text-center">Zeskanuj, aby opłacić</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja: Galeria zrzutów ekranu -->
+    <section id="galeria" class="py-16 sm:py-24 border-t border-slate-800/60 bg-slate-950/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Zrzuty ekranu</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Zobacz, jak wygląda rozgrywka i budowle na naszym serwerze.</p>
+            </div>
+
+            <!-- Galeria generowana dynamicznie z CONFIG -->
+            <div id="gallery-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Sekcja: Wyróżnione mody z paczki Linggango -->
+    <section id="mody" class="py-16 sm:py-24 border-t border-slate-800/60 bg-slate-950/40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Co zawiera paczka?</h2>
+                    <p class="text-slate-400 text-sm sm:text-base">Najciekawsze modyfikacje, które czekają na Ciebie na serwerze.</p>
+                </div>
+                <span id="modpack-version-badge" class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-mono border border-slate-700 w-fit"></span>
+            </div>
+
+            <!-- Tagi modów generowane dynamicznie z CONFIG -->
+            <div id="mods-container" class="flex flex-wrap gap-3"></div>
+        </div>
+    </section>
+
+    <!-- Stopka -->
+    <footer class="py-10 border-t border-slate-800/80 bg-slate-950 text-center text-sm text-slate-500">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p id="footer-copy"></p>
+            <p class="text-xs text-slate-600">Nie jesteśmy powiązani z Mojang AB ani Microsoft.</p>
+        </div>
+    </footer>
+
+    <!-- Powiadomienie (Toast) zamiast alert() -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900 border border-orange-500/40 shadow-2xl text-sm font-medium text-white">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-orange-400"></i>
+            <span id="toast-message">Skopiowano adres IP do schowka!</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =====================================================================
+         *  🎀 STREFA EDYCJI - TUTAJ ZMIENIASZ WSZYSTKIE DANE NA STRONIE 🎀
+         *  Wszystkie pola oznaczone [EDYTUJ] możesz bezpiecznie zmieniać.
+         * =====================================================================
+         */
+        const CONFIG = {
+            // [EDYTUJ] Podstawowe informacje o serwerze
+            serverName: "Bombelkowy serwerek",                  // <-- Nazwa Twojego serwera
+            serverIP: "mikling.kineticmc.gg",                   // <-- Adres IP do kopiowania
+            mcVersion: "1.20.1 (Forge)",                    // <-- Wersja Minecrafta
+            modpackName: "Linggango v6.6.9",                // <-- Nazwa i wersja paczki modów
+
+            // [EDYTUJ] Ważne linki i tło
+            modpackUrl: "https://twoj-link-do-paczki.pl",   // <-- Link do pobrania paczki modów
+            twitchUrl: "https://www.twitch.tv/infomikrid",    // <-- Link do Twojego Twitcha
+            tiktokUrl: "https://www.tiktok.com/@infomikrid",  // <-- Link do Twojego TikToka
+            backgroundImageUrl: "",                         // <-- Link do obrazka tła (zostaw puste "" dla domyślnej siatki)
+
+            // [EDYTUJ] Opis na samej górze strony
+            description: "Odkryj niesamowity świat modyfikacji z paczką Linggango! Czeka na Ciebie świetna rozgrywka, przyjazna społeczność i zero pay-to-win.",
+
+            // [EDYTUJ] Płatny dostęp i kod QR
+            accessPrice: "Min. 2zł",                          // <-- Cena dostępu
+            accessDescription: "Dostęp do serwera jest płatny. Obowiązuje whitelista. Opłata pozwala nam utrzymać serwery i dbać o jakość rozgrywki. Zeskanuj kod QR obok lub kliknij przycisk, aby przejść do płatności. Pamiętaj o wpisaniu nicku z MC w wiadomości!",
+            paymentQrUrl: "", // <-- Link do obrazka z kodem QR
+            paymentUrl: "https://www.tippin.pl/@infomikrid", // <-- Link do strony płatności
+
+            // [EDYTUJ] Kroki w sekcji "Jak dołączyć?"
+            steps: [
+                {
+                    step: "01",
+                    title: "Zainstaluj launcher",           // <-- Tytuł kroku 1
+                    desc: "Pobierz CurseForge App." // <-- Opis kroku 1
+                },
+                {
+                    step: "02",
+                    title: "Pobierz paczkę",                // <-- Tytuł kroku 2
+                    desc: "Wyszukaj paczkę Linggango lub użyj przycisku pobierania powyżej." // <-- Opis kroku 2
+                },
+                {
+                    step: "03",
+                    title: "Wejdź na serwer",               // <-- Tytuł kroku 3
+                    desc: "Uruchom grę, dodaj nasz adres IP i rozpocznij swoją przygodę!" // <-- Opis kroku 3
+                }
+            ],
+
+            // [EDYTUJ] Galeria zrzutów ekranu (zmień linki "url" i podpisy "caption")
+            screenshots: [
+                {
+                    url: "https://placehold.co/640x360/0f172a/f97316?text=Zrzut+ekranu+1", // <-- Link do screena 1
+                    caption: "Spawn serwera"                                               // <-- Podpis screena 1
+                },
+                {
+                    url: "https://placehold.co/640x360/0f172a/f97316?text=Zrzut+ekranu+2", // <-- Link do screena 2
+                    caption: "Baza technologiczna Create"                                  // <-- Podpis screena 2
+                },
+                {
+                    url: "https://placehold.co/640x360/0f172a/f97316?text=Zrzut+ekranu+3", // <-- Link do screena 3
+                    caption: "Magiczne biomy i lochy"                                      // <-- Podpis screena 3
+                }
+            ],
+
+            // [EDYTUJ] Lista wyróżnionych modów (możesz dopisywać nowe w cudzysłowach po przecinku)
+            mods: [
+                // Technologia
+                "Create", "Mekanism", "Applied Energistics 2", "Thermal Series",
+                "Immersive Engineering", "Powah", "Industrial Foregoing", "Ad Astra",
+                // Magia
+                "Ars Nouveau", "Iron's Spells 'n Spellbooks", "Goety", "Blood Magic",
+                "Hexerei", "Nature's Aura", "Mahou Tsukai",
+                // Świat i eksploracja
+                "Lithoform", "Oh The Biomes We've Gone", "Nullscape"
+            ]
+        };
+        /* ================= KONIEC STREFY EDYCJI ================= */
+
+        /**
+         * Inicjalizacja strony na podstawie obiektu CONFIG
+         */
+        function initPage() {
+            // Obrazek w tle (jeśli podany w CONFIG)
+            if (CONFIG.backgroundImageUrl && CONFIG.backgroundImageUrl.trim() !== "") {
+                document.body.classList.remove('bg-grid');
+                document.body.classList.add('bg-custom-image');
+                document.body.style.backgroundImage = `linear-gradient(to bottom, rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.92)), url('${CONFIG.backgroundImageUrl}')`;
+            }
+
+            // Tytuł strony i podstawowe teksty
+            document.title = `${CONFIG.serverName} | Serwer Minecraft Linggango`;
+            document.getElementById('nav-server-name').textContent = CONFIG.serverName;
+            document.getElementById('hero-server-name').textContent = CONFIG.serverName;
+            document.getElementById('hero-badge').textContent = `${CONFIG.modpackName} • ${CONFIG.mcVersion}`;
+            document.getElementById('hero-description').textContent = CONFIG.description;
+            document.getElementById('hero-server-ip').textContent = CONFIG.serverIP;
+            document.getElementById('modpack-version-badge').textContent = CONFIG.modpackName;
+
+            // Linki
+            document.getElementById('nav-twitch-btn').href = CONFIG.twitchUrl;
+            document.getElementById('nav-tiktok-btn').href = CONFIG.tiktokUrl;
+            document.getElementById('hero-modpack-btn').href = CONFIG.modpackUrl;
+
+            // Płatny dostęp i kod QR
+            document.getElementById('access-price').textContent = CONFIG.accessPrice;
+            document.getElementById('access-description').textContent = CONFIG.accessDescription;
+            document.getElementById('payment-qr-img').src = CONFIG.paymentQrUrl;
+            document.getElementById('payment-link-btn').href = CONFIG.paymentUrl;
+
+            // Renderowanie kroków
+            const stepsEl = document.getElementById('steps-container');
+            stepsEl.innerHTML = CONFIG.steps.map(s => `
+                <div class="mc-panel relative p-6 bg-slate-900/70">
+                    <span class="font-mc text-3xl font-bold text-orange-500/40 block mb-3">${s.step}</span>
+                    <h3 class="text-base font-bold text-white mb-2">${s.title}</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">${s.desc}</p>
+                </div>
+            `).join('');
+
+            // Renderowanie galerii zrzutów ekranu
+            const galleryEl = document.getElementById('gallery-container');
+            galleryEl.innerHTML = CONFIG.screenshots.map(img => `
+                <div class="mc-panel bg-slate-900/80 overflow-hidden group">
+                    <div class="aspect-video overflow-hidden border-b-2 border-slate-700 bg-slate-950">
+                        <img src="${img.url}" alt="${img.caption}"
+                             onerror="this.src='https://placehold.co/640x360/0f172a/f97316?text=Brak+obrazka'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-4">
+                        <p class="font-mc text-xs sm:text-sm text-slate-200">${img.caption}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Renderowanie listy modów
+            const modsEl = document.getElementById('mods-container');
+            modsEl.innerHTML = CONFIG.mods.map(mod => `
+                <span class="mc-slot px-4 py-2 text-slate-200 text-xs sm:text-sm font-mono hover:border-orange-400 hover:text-orange-300 transition-colors cursor-default">
+                    ${mod}
+                </span>
+            `).join('');
+
+            // Stopka
+            document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${CONFIG.serverName}. Wszelkie prawa zastrzeżone.`;
+
+            // Inicjalizacja ikon Lucide
+            lucide.createIcons();
+        }
+
+        /**
+         * Kopiowanie adresu IP do schowka (kompatybilne z iframe)
+         */
+        function copyServerIP() {
+            const tempInput = document.createElement('input');
+            tempInput.value = CONFIG.serverIP;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(`Skopiowano IP: ${CONFIG.serverIP}`);
+        }
+
+        /**
+         * Wyświetlanie powiadomienia toast
+         */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Uruchomienie po załadowaniu strony
+        window.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
