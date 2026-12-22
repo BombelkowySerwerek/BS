@@ -260,7 +260,7 @@
             modpackUrl: "https://twoj-link-do-paczki.pl",   // <-- Link do pobrania paczki modów
             twitchUrl: "https://www.twitch.tv/infomikrid",    // <-- Link do Twojego Twitcha
             tiktokUrl: "https://www.tiktok.com/@infomikrid",  // <-- Link do Twojego TikToka
-            backgroundImageUrl: "",                         // <-- Link do obrazka tła (zostaw puste "" dla domyślnej siatki)
+            backgroundImageUrl: "https://github.com/InfoMikrid/BombelkowySerwerek/blob/main/ss2.png?raw=true",                         // <-- Link do obrazka tła (zostaw puste "" dla domyślnej siatki)
 
             // [EDYTUJ] Opis na samej górze strony
             description: "Odkryj niesamowity świat modyfikacji z paczką Linggango! Czeka na Ciebie świetna rozgrywka, przyjazna społeczność i zero pay-to-win.",
@@ -268,7 +268,7 @@
             // [EDYTUJ] Płatny dostęp i kod QR
             accessPrice: "Min. 2zł",                          // <-- Cena dostępu
             accessDescription: "Dostęp do serwera jest płatny. Obowiązuje whitelista. Opłata pozwala nam utrzymać serwery i dbać o jakość rozgrywki. Zeskanuj kod QR obok lub kliknij przycisk, aby przejść do płatności. Pamiętaj o wpisaniu nicku z MC w wiadomości!",
-            paymentQrUrl: "", // <-- Link do obrazka z kodem QR
+            paymentQrUrl: "https://github.com/InfoMikrid/BombelkowySerwerek/blob/main/QRdonate.png?raw=true", // <-- Link do obrazka z kodem QR
             paymentUrl: "https://www.tippin.pl/@infomikrid", // <-- Link do strony płatności
 
             // [EDYTUJ] Kroki w sekcji "Jak dołączyć?"
@@ -290,20 +290,14 @@
                 }
             ],
 
-            // [EDYTUJ] Galeria zrzutów ekranu (zmień linki "url" i podpisy "caption")
+            // [EDYTUJ] Galeria zrzutów ekranu (wklej 6 linków do swoich screenów)
             screenshots: [
-                {
-                    url: "https://placehold.co/640x360/0f172a/f97316?text=Zrzut+ekranu+1", // <-- Link do screena 1
-                    caption: "Spawn serwera"                                               // <-- Podpis screena 1
-                },
-                {
-                    url: "https://placehold.co/640x360/0f172a/f97316?text=Zrzut+ekranu+2", // <-- Link do screena 2
-                    caption: "Baza technologiczna Create"                                  // <-- Podpis screena 2
-                },
-                {
-                    url: "https://placehold.co/640x360/0f172a/f97316?text=Zrzut+ekranu+3", // <-- Link do screena 3
-                    caption: "Magiczne biomy i lochy"                                      // <-- Podpis screena 3
-                }
+                "https://github.com/InfoMikrid/BombelkowySerwerek/blob/main/ss1.png?raw=true", // <-- Link do screena 1
+                "https://github.com/InfoMikrid/BombelkowySerwerek/blob/main/ss7.png?raw=true",             // <-- Link do screena 2
+                "https://github.com/InfoMikrid/BombelkowySerwerek/blob/main/ss3.png?raw=true",             // <-- Link do screena 3
+                "https://github.com/InfoMikrid/BombelkowySerwerek/blob/main/ss4.png?raw=true",             // <-- Link do screena 4
+                "https://github.com/InfoMikrid/BombelkowySerwerek/blob/main/ss5.png?raw=true",             // <-- Link do screena 5
+                "https://github.com/InfoMikrid/BombelkowySerwerek/blob/main/ss6.png?raw=true"              // <-- Link do screena 6
             ],
 
             // [EDYTUJ] Lista wyróżnionych modów (możesz dopisywać nowe w cudzysłowach po przecinku)
@@ -361,17 +355,14 @@
                 </div>
             `).join('');
 
-            // Renderowanie galerii zrzutów ekranu
+            // Renderowanie galerii zrzutów ekranu (bez opisów)
             const galleryEl = document.getElementById('gallery-container');
-            galleryEl.innerHTML = CONFIG.screenshots.map(img => `
+            galleryEl.innerHTML = CONFIG.screenshots.map((url, index) => `
                 <div class="mc-panel bg-slate-900/80 overflow-hidden group">
-                    <div class="aspect-video overflow-hidden border-b-2 border-slate-700 bg-slate-950">
-                        <img src="${img.url}" alt="${img.caption}"
+                    <div class="aspect-video overflow-hidden bg-slate-950">
+                        <img src="${url}" alt="Zrzut ekranu ${index + 1}"
                              onerror="this.src='https://placehold.co/640x360/0f172a/f97316?text=Brak+obrazka'"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    </div>
-                    <div class="p-4">
-                        <p class="font-mc text-xs sm:text-sm text-slate-200">${img.caption}</p>
                     </div>
                 </div>
             `).join('');
