@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="pl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -242,6 +242,31 @@
         </div>
     </div>
 
+    <!-- Lightbox do powiększania zdjęć z galerii -->
+    <div id="lightbox" onclick="closeLightbox()"
+         class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/95 backdrop-blur-sm p-4 sm:p-8 cursor-zoom-out">
+        <button onclick="closeLightbox()" aria-label="Zamknij podgląd"
+                class="mc-btn absolute top-5 right-5 z-10 w-11 h-11 bg-slate-800 hover:bg-orange-600 border-2 border-slate-600 hover:border-orange-400 text-white flex items-center justify-center">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Strzałka w lewo -->
+        <button onclick="event.stopPropagation(); changeLightboxImage(-1)" aria-label="Poprzednie zdjęcie"
+                class="mc-btn absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 bg-slate-800/90 hover:bg-orange-600 border-2 border-slate-600 hover:border-orange-400 text-white flex items-center justify-center">
+            <i data-lucide="chevron-left" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+        </button>
+
+        <img id="lightbox-img" src="" alt="Powiększony zrzut ekranu"
+             onclick="event.stopPropagation()"
+             class="mc-panel max-w-full max-h-[85vh] object-contain cursor-default bg-slate-900">
+
+        <!-- Strzałka w prawo -->
+        <button onclick="event.stopPropagation(); changeLightboxImage(1)" aria-label="Następne zdjęcie"
+                class="mc-btn absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-11 h-11 sm:w-12 sm:h-12 bg-slate-800/90 hover:bg-orange-600 border-2 border-slate-600 hover:border-orange-400 text-white flex items-center justify-center">
+            <i data-lucide="chevron-right" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+        </button>
+    </div>
+
     <script>
         /**
          * =====================================================================
@@ -251,7 +276,7 @@
          */
         const CONFIG = {
             // [EDYTUJ] Podstawowe informacje o serwerze
-            serverName: "Bombelkowy serwerek",                  // <-- Nazwa Twojego serwera
+            serverName: "Bombelkowym serwerku",                  // <-- Nazwa Twojego serwera
             serverIP: "mikling.kineticmc.gg",                   // <-- Adres IP do kopiowania
             mcVersion: "1.20.1 (Forge)",                    // <-- Wersja Minecrafta
             modpackName: "Linggango v6.6.9",                // <-- Nazwa i wersja paczki modów
@@ -358,7 +383,8 @@
             // Renderowanie galerii zrzutów ekranu (bez opisów)
             const galleryEl = document.getElementById('gallery-container');
             galleryEl.innerHTML = CONFIG.screenshots.map((url, index) => `
-                <div class="mc-panel bg-slate-900/80 overflow-hidden group">
+                <div onclick="openLightbox(${index})"
+                     class="mc-panel bg-slate-900/80 overflow-hidden group cursor-zoom-in">
                     <div class="aspect-video overflow-hidden bg-slate-950">
                         <img src="${url}" alt="Zrzut ekranu ${index + 1}"
                              onerror="this.src='https://placehold.co/640x360/0f172a/f97316?text=Brak+obrazka'"
@@ -409,6 +435,44 @@
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 3000);
         }
+
+        /**
+         * Otwieranie, zamykanie i przewijanie powiększenia zdjęcia (lightbox)
+         */
+        let currentLightboxIndex = 0;
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = CONFIG.screenshots[currentLightboxIndex];
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function changeLightboxImage(direction) {
+            const total = CONFIG.screenshots.length;
+            currentLightboxIndex = (currentLightboxIndex + direction + total) % total;
+            document.getElementById('lightbox-img').src = CONFIG.screenshots[currentLightboxIndex];
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Sterowanie podglądem z klawiatury (Escape, strzałki w lewo/prawo)
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.classList.contains('hidden')) return;
+
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeLightboxImage(1);
+            if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+        });
 
         // Uruchomienie po załadowaniu strony
         window.addEventListener('DOMContentLoaded', initPage);
