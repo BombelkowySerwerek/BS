@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -197,6 +197,23 @@
         </div>
     </section>
 
+    <!-- Sekcja: Mody do ręcznego dodania -->
+    <section id="dodatkowe-mody" class="py-16 sm:py-24 border-t border-slate-800/60 bg-slate-950/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="mc-slot inline-flex items-center gap-2 px-3 py-1 text-[11px] font-mc text-orange-400 mb-4">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                    <span>Wymagane do wejścia</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Mody do ręcznego dodania</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Aby połączyć się z serwerem musisz dodać ręcznie do paczki te mody:</p>
+            </div>
+
+            <!-- Lista dodatkowych modów generowana dynamicznie z CONFIG -->
+            <div id="manual-mods-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+    </section>
+
     <!-- Sekcja: Galeria zrzutów ekranu -->
     <section id="galeria" class="py-16 sm:py-24 border-t border-slate-800/60 bg-slate-950/30">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -306,7 +323,7 @@
                 {
                     step: "02",
                     title: "Pobierz paczkę",                // <-- Tytuł kroku 2
-                    desc: "Wyszukaj paczkę Linggango lub użyj przycisku pobierania powyżej i dodaj wymagane mody." // <-- Opis kroku 2
+                    desc: "Wyszukaj paczkę Linggango lub użyj przycisku powyżej i dodaj wymagane mody." // <-- Opis kroku 2
                 },
                 {
                     step: "03",
@@ -335,6 +352,23 @@
                 "Hexerei", "Nature's Aura", "Mahou Tsukai",
                 // Świat i eksploracja
                 "Lithoform", "Oh The Biomes We've Gone", "Nullscape"
+            ],
+
+            // [EDYTUJ] Mody, które trzeba ręcznie dodać do paczki, aby wejść na serwer
+            manualMods: [
+                {
+                    name: "Secure Trade",   // <-- Nazwa moda
+                    desc: "Mod wymagany do bezpiecznego handlu między graczami", // <-- Opis / wersja
+                    url: "https://www.curseforge.com/minecraft/mc-mods/secure-trade"     // <-- Link do pobrania
+                }
+                // Drugi mod ukryty - usuń "//" oraz blok "/*" i "*/", aby go przywrócić:
+                /*
+                ,{
+                    name: "Nazwa Moda 2",
+                    desc: "Wklej tutaj drugi wymagany mod lub usuń ten blok",
+                    url: "https://www.curseforge.com/minecraft/mc-mods"
+                }
+                */
             ]
         };
         /* ================= KONIEC STREFY EDYCJI ================= */
@@ -401,6 +435,22 @@
                 </span>
             `).join('');
 
+            // Renderowanie modów do ręcznego dodania
+            const manualModsEl = document.getElementById('manual-mods-container');
+            manualModsEl.innerHTML = CONFIG.manualMods.map(mod => `
+                <div class="mc-panel p-5 bg-slate-900/80 flex items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-white mb-1">${mod.name}</h3>
+                        <p class="text-xs sm:text-sm text-slate-400">${mod.desc}</p>
+                    </div>
+                    <a href="${mod.url}" target="_blank" rel="noopener noreferrer"
+                       class="mc-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 bg-orange-500 hover:bg-orange-400 border-2 border-orange-300 text-slate-950 font-mc font-bold text-xs">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Pobierz</span>
+                    </a>
+                </div>
+            `).join('');
+
             // Stopka
             document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${CONFIG.serverName}. Wszelkie prawa zastrzeżone.`;
 
@@ -445,10 +495,12 @@
             currentLightboxIndex = index;
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
+            if (!lightbox || !lightboxImg) return;
             lightboxImg.src = CONFIG.screenshots[currentLightboxIndex];
             lightbox.classList.remove('hidden');
             lightbox.classList.add('flex');
             document.body.style.overflow = 'hidden';
+            if (window.lucide) lucide.createIcons();
         }
 
         function changeLightboxImage(direction) {
