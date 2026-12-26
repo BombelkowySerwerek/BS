@@ -23,16 +23,16 @@
         h1, h2, h3, .font-mc {
             font-family: 'Silkscreen', monospace;
             letter-spacing: -0.02em;
-            text-shadow: 2px 2px 0px #000000;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.85);
         }
         /* Blokowa siatka w tle (subtelny motyw kamiennych bloków) */
         .bg-grid {
-            background-color: #1c1917;
+            background-color: #0e0d0c;
             background-size: 48px 48px;
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 2px, transparent 2px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 2px, transparent 2px),
-                linear-gradient(45deg, rgba(0, 0, 0, 0.15) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.15) 75%);
+                radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.12), transparent 55%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
         }
         /* Obrazek w tle (ustawiany w CONFIG) */
         .bg-custom-image {
@@ -43,48 +43,56 @@
         }
         /* Blokowy przycisk w stylu Minecraft GUI 3D */
         .mc-btn {
-            border-radius: 0px !important;
-            border: 3px solid #000000 !important;
+            border-radius: 2px !important;
+            border: 2px solid #000000 !important;
             box-shadow:
-                inset 0 3px 0 0 rgba(255, 255, 255, 0.35),
-                inset 3px 0 0 0 rgba(255, 255, 255, 0.2),
-                inset 0 -4px 0 0 rgba(0, 0, 0, 0.45),
-                inset -3px 0 0 0 rgba(0, 0, 0, 0.3),
-                0 4px 0 0 rgba(0, 0, 0, 0.6);
-            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.7);
-            transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.1s ease;
+                inset 0 2px 0 0 rgba(255, 255, 255, 0.35),
+                inset 2px 0 0 0 rgba(255, 255, 255, 0.18),
+                inset 0 -3px 0 0 rgba(0, 0, 0, 0.45),
+                inset -2px 0 0 0 rgba(0, 0, 0, 0.25),
+                0 4px 12px 0 rgba(0, 0, 0, 0.45);
+            text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.75);
+            transition: transform 0.08s ease, box-shadow 0.12s ease, filter 0.15s ease;
         }
         .mc-btn:hover {
-            filter: brightness(1.1);
+            filter: brightness(1.08);
+            transform: translateY(-1px);
         }
         .mc-btn:active {
-            transform: translateY(3px);
+            transform: translateY(2px);
             box-shadow:
-                inset 0 3px 0 0 rgba(0, 0, 0, 0.35),
+                inset 0 2px 0 0 rgba(0, 0, 0, 0.35),
                 inset 0 -1px 0 0 rgba(255, 255, 255, 0.15),
-                0 1px 0 0 rgba(0, 0, 0, 0.6);
+                0 1px 4px 0 rgba(0, 0, 0, 0.5);
         }
         /* Zielony przycisk w stylu launchera Minecrafta */
         .mc-btn-green {
-            background-color: #3c8527 !important;
+            background: linear-gradient(to bottom, #4ea433, #357522) !important;
         }
-        /* Blokowa karta / kontener w stylu okna Minecraft GUI */
+        /* Blokowa karta / kontener w stylu nowoczesnego Minecraft GUI */
         .mc-panel {
-            border-radius: 0px !important;
-            border: 3px solid #0f172a;
+            border-radius: 2px !important;
+            border: 2px solid #1e293b;
+            backdrop-filter: blur(8px);
             box-shadow:
-                inset 0 2px 0 0 rgba(255, 255, 255, 0.14),
-                inset 2px 0 0 0 rgba(255, 255, 255, 0.08),
-                inset 0 -3px 0 0 rgba(0, 0, 0, 0.45),
-                inset -2px 0 0 0 rgba(0, 0, 0, 0.3),
-                0 6px 0 0 rgba(0, 0, 0, 0.45);
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+                inset 0 -2px 0 0 rgba(0, 0, 0, 0.4),
+                0 10px 28px -8px rgba(0, 0, 0, 0.65);
+            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .mc-panel:hover {
+            border-color: rgba(249, 115, 22, 0.55);
+            box-shadow:
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+                inset 0 -2px 0 0 rgba(0, 0, 0, 0.4),
+                0 14px 32px -8px rgba(249, 115, 22, 0.15);
         }
         /* Kanciasty wygląd wszystkich slotów i badge'y */
         .mc-slot {
-            border-radius: 0px !important;
-            border: 2px solid #475569;
-            background: rgba(15, 23, 42, 0.9);
-            box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.5);
+            border-radius: 2px !important;
+            border: 2px solid #334155;
+            background: rgba(15, 23, 42, 0.85);
+            box-shadow: inset 1px 1px 0px rgba(0, 0, 0, 0.5);
         }
     </style>
 </head>
@@ -106,7 +114,7 @@
 
             <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
                 <a href="#jak-zagrac" class="hover:text-orange-400 transition-colors">Jak zagrać?</a>
-                <a href="#platnosc" class="hover:text-orange-400 transition-colors">Dostęp</a>
+                <a href="#platnosc" class="hover:text-orange-400 transition-colors">Wesprzyj</a>
                 <a href="#galeria" class="hover:text-orange-400 transition-colors">Galeria</a>
                 <a href="#mody" class="hover:text-orange-400 transition-colors">Paczka modów</a>
             </div>
@@ -131,25 +139,25 @@
     </nav>
 
     <!-- Sekcja Główna (Hero) -->
-    <header class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
+    <header class="relative pt-32 pb-20 sm:pt-44 sm:pb-28 overflow-hidden">
         <!-- Ozdobne poświaty -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-500/15 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[340px] bg-orange-500/20 blur-[130px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-[320px] h-[200px] bg-emerald-500/10 blur-[110px] rounded-full pointer-events-none"></div>
 
         <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
             <!-- Status / Wersja -->
-            <div class="mc-slot inline-flex items-center gap-2 px-4 py-1.5 text-xs font-mc text-orange-400 mb-6">
-                <span class="w-2.5 h-2.5 bg-orange-400 animate-pulse"></span>
+            <div class="mc-slot inline-flex items-center gap-2.5 px-4 py-1.5 text-xs font-mc text-orange-400 mb-7 shadow-lg">
+                <span class="w-2.5 h-2.5 bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
                 <span id="hero-badge"></span>
             </div>
 
             <!-- Tytuł -->
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6 leading-snug drop-shadow-[4px_4px_0_rgba(0,0,0,0.8)]">
-                Witaj na <span id="hero-server-name" class="text-orange-400"></span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-tight drop-shadow-[4px_4px_0_rgba(0,0,0,0.85)]">
+                Witaj na <span id="hero-server-name" class="text-transparent bg-clip-text bg-gradient-to-b from-amber-300 to-orange-500"></span>
             </h1>
 
             <!-- Opis -->
-            <p id="hero-description" class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed"></p>
-
+            <p id="hero-description" class="text-base sm:text-lg text-slate-300/95 max-w-2xl mx-auto mb-10 leading-relaxed"></p>
             <!-- Przyciski akcji & Kopiowanie IP -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
                 <button onclick="copyServerIP()"
@@ -189,36 +197,36 @@
     <section id="platnosc" class="py-16 sm:py-24 border-t border-slate-800/60">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
             <div class="mc-panel p-6 sm:p-10 bg-slate-900/85 flex flex-col md:flex-row items-center gap-8 md:gap-12">
-                <!-- Opis i cena -->
+    <!-- Sekcja: Wesprzyj serwer i kod QR -->
+    <section id="platnosc" class="py-16 sm:py-24 border-t border-slate-800/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="mc-panel p-6 sm:p-10 bg-slate-900/85 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <!-- Opis -->
                 <div class="flex-1 text-center md:text-left">
                     <div class="mc-slot inline-flex items-center gap-2 px-3 py-1 text-[11px] font-mc text-orange-400 mb-4">
-                        <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
-                        <span>Płatny dostęp</span>
+                        <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                        <span>Wesprzyj serwer</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Dostęp do serwera</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Wesprzyj serwer</h2>
                     <p id="access-description" class="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed"></p>
 
                     <div class="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
-                        <div class="mc-slot px-5 py-3 text-center">
-                            <span class="block text-[10px] font-mc uppercase tracking-wider text-slate-400">Cena dostępu</span>
-                            <span id="access-price" class="font-mc text-xl sm:text-2xl font-bold text-orange-400"></span>
-                        </div>
                         <a id="payment-link-btn" href="#" target="_blank" rel="noopener noreferrer"
                            class="mc-btn mc-btn-green inline-flex items-center justify-center gap-2 px-6 py-4 font-mc font-bold text-sm">
                             <i data-lucide="external-link" class="w-4 h-4"></i>
-                            <span>Opłać dostęp</span>
+                            <span>Wesprzyj serwer</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Kod QR do płatności -->
+                <!-- Kod QR do wsparcia -->
                 <div class="flex flex-col items-center shrink-0">
                     <div class="mc-slot p-3 bg-white">
-                        <img id="payment-qr-img" src="" alt="Kod QR do płatności"
+                        <img id="payment-qr-img" src="" alt="Kod QR do wsparcia serwera"
                              onerror="this.src='https://placehold.co/200x200/0f172a/f97316?text=Kod+QR'"
                              class="w-40 h-40 sm:w-44 sm:h-44 object-contain">
                     </div>
-                    <span class="font-mc text-[11px] text-slate-400 mt-3 text-center">Zeskanuj, aby opłacić</span>
+                    <span class="font-mc text-[11px] text-slate-400 mt-3 text-center">Zeskanuj, aby wesprzeć</span>
                 </div>
             </div>
         </div>
@@ -334,9 +342,8 @@
             // [EDYTUJ] Opis na samej górze strony
             description: "Odkryj niesamowity świat modyfikacji z paczką Linggango! Czeka na Ciebie świetna rozgrywka, przyjazna społeczność i zero pay-to-win.",
 
-            // [EDYTUJ] Płatny dostęp i kod QR
-            accessPrice: "Min. 2zł",                          // <-- Cena dostępu
-            accessDescription: "Dostęp do serwera jest płatny. Obowiązuje whitelista. Opłata pozwala nam utrzymać serwery i dbać o jakość rozgrywki. Zeskanuj kod QR obok lub kliknij przycisk, aby przejść do płatności. Pamiętaj o wpisaniu nicku z MC w wiadomości!",
+            // [EDYTUJ] Wesprzyj serwer i kod QR
+            accessDescription: "Każde wsparcie pomaga nam utrzymać serwery i dbać o jakość rozgrywki. Zeskanuj kod QR obok lub kliknij przycisk, aby wesprzeć projekt. Dzięki!",
             paymentQrUrl: "https://github.com/InfoMikrid/BombelkowySerwerek/blob/main/QRdonate.png?raw=true", // <-- Link do obrazka z kodem QR
             paymentUrl: "https://www.tippin.pl/@infomikrid", // <-- Link do strony płatności
 
@@ -345,7 +352,7 @@
                 {
                     step: "01",
                     title: "Zainstaluj launcher",           // <-- Tytuł kroku 1
-                    desc: "Pobierz CurseForge App." // <-- Opis kroku 1
+                    desc: "Pobierz CurseForge App i zaloguj się do swojego konta Minecraft." // <-- Opis kroku 1
                 },
                 {
                     step: "02",
@@ -355,7 +362,7 @@
                 {
                     step: "03",
                     title: "Wejdź na serwer",               // <-- Tytuł kroku 3
-                    desc: "Opłać wstęp, uruchom grę, dodaj nasz adres IP i rozpocznij swoją przygodę!" // <-- Opis kroku 3
+                    desc: "Uruchom grę, dodaj nasz adres IP i rozpocznij swoją przygodę!" // <-- Opis kroku 3
                 }
             ],
 
@@ -425,8 +432,7 @@
             document.getElementById('nav-tiktok-btn').href = CONFIG.tiktokUrl;
             document.getElementById('hero-modpack-btn').href = CONFIG.modpackUrl;
 
-            // Płatny dostęp i kod QR
-            document.getElementById('access-price').textContent = CONFIG.accessPrice;
+            // Wesprzyj serwer i kod QR
             document.getElementById('access-description').textContent = CONFIG.accessDescription;
             document.getElementById('payment-qr-img').src = CONFIG.paymentQrUrl;
             document.getElementById('payment-link-btn').href = CONFIG.paymentUrl;
