@@ -117,6 +117,7 @@
                 <a href="#platnosc" class="hover:text-orange-400 transition-colors">Wesprzyj</a>
                 <a href="#galeria" class="hover:text-orange-400 transition-colors">Galeria</a>
                 <a href="#mody" class="hover:text-orange-400 transition-colors">Paczka modów</a>
+                <a href="#wymagania" class="hover:text-orange-400 transition-colors">Wymagania</a>
             </div>
 
             <div class="flex items-center gap-2">
@@ -153,7 +154,7 @@
 
             <!-- Tytuł -->
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-tight drop-shadow-[4px_4px_0_rgba(0,0,0,0.85)]">
-                Witaj na <span id="hero-server-name" class="text-transparent bg-clip-text bg-gradient-to-b from-amber-300 to-orange-500"></span>
+                Witaj na <span id="hero-server-name" class="text-amber-300 tracking-wide"></span>
             </h1>
 
             <!-- Opis -->
@@ -193,10 +194,6 @@
         </div>
     </section>
 
-    <!-- Sekcja: Płatny dostęp i kod QR -->
-    <section id="platnosc" class="py-16 sm:py-24 border-t border-slate-800/60">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="mc-panel p-6 sm:p-10 bg-slate-900/85 flex flex-col md:flex-row items-center gap-8 md:gap-12">
     <!-- Sekcja: Wesprzyj serwer i kod QR -->
     <section id="platnosc" class="py-16 sm:py-24 border-t border-slate-800/60">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
@@ -275,6 +272,23 @@
 
             <!-- Tagi modów generowane dynamicznie z CONFIG -->
             <div id="mods-container" class="flex flex-wrap gap-3"></div>
+        </div>
+    </section>
+
+    <!-- Sekcja: Wymagania sprzętowe dla paczki Linggango -->
+    <section id="wymagania" class="py-16 sm:py-24 border-t border-slate-800/60 bg-slate-950/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="mc-slot inline-flex items-center gap-2 px-3 py-1 text-[11px] font-mc text-orange-400 mb-4">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                    <span>Linggango • 1.20.1 Forge</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Wymagania sprzętowe</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Paczka zawiera dużo modów technicznych, magicznych i światowych — upewnij się, że Twój komputer ma odpowiednią ilość pamięci RAM.</p>
+            </div>
+
+            <!-- Karty wymagań generowane dynamicznie z CONFIG -->
+            <div id="requirements-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
         </div>
     </section>
 
@@ -403,6 +417,34 @@
                     url: "https://www.curseforge.com/minecraft/mc-mods"
                 }
                 */
+            ],
+
+            // [EDYTUJ] Wymagania sprzętowe dla paczki Linggango (1.20.1 Forge)
+            requirements: [
+                {
+                    title: "Minimalne",
+                    badge: "Płynna gra bez shaderów",
+                    accent: "text-slate-300",
+                    items: [
+                        { label: "RAM (przydzielony)", value: "6 GB w launcherze (12–16 GB w PC)" },
+                        { label: "Procesor (CPU)", value: "Intel Core i5-8400 / AMD Ryzen 5 2600" },
+                        { label: "Karta graficzna (GPU)", value: "GTX 1050 Ti / RX 570 (OpenGL 4.6)" },
+                        { label: "Miejsce na dysku", value: "5 GB wolnego miejsca (zalecany SSD)" },
+                        { label: "Java", value: "Java 17 (64-bit, pobierana przez launcher)" }
+                    ]
+                },
+                {
+                    title: "Zalecane",
+                    badge: "Komfortowa gra i shadery",
+                    accent: "text-emerald-400",
+                    items: [
+                        { label: "RAM (przydzielony)", value: "8 GB w launcherze (16+ GB w PC)" },
+                        { label: "Procesor (CPU)", value: "Intel Core i5-12400 / AMD Ryzen 5 5600 lub lepszy" },
+                        { label: "Karta graficzna (GPU)", value: "RTX 3060 / RX 6600 lub lepsza" },
+                        { label: "Miejsce na dysku", value: "10 GB wolnego miejsca na dysku SSD NVMe" },
+                        { label: "Java", value: "Java 17 (64-bit, CurseForge App)" }
+                    ]
+                }
             ]
         };
         /* ================= KONIEC STREFY EDYCJI ================= */
@@ -481,6 +523,25 @@
                         <i data-lucide="download" class="w-4 h-4"></i>
                         <span>Pobierz</span>
                     </a>
+                </div>
+            `).join('');
+
+            // Renderowanie wymagań sprzętowych
+            const reqEl = document.getElementById('requirements-container');
+            reqEl.innerHTML = CONFIG.requirements.map(req => `
+                <div class="mc-panel p-6 sm:p-7 bg-slate-900/85">
+                    <div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-800">
+                        <h3 class="text-lg font-bold ${req.accent}">${req.title}</h3>
+                        <span class="mc-slot px-2.5 py-1 text-[11px] font-mc text-slate-300">${req.badge}</span>
+                    </div>
+                    <dl class="space-y-3.5 text-sm">
+                        ${req.items.map(item => `
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                                <dt class="text-slate-400 font-medium">${item.label}</dt>
+                                <dd class="text-slate-100 font-mono text-xs sm:text-sm sm:text-right">${item.value}</dd>
+                            </div>
+                        `).join('')}
+                    </dl>
                 </div>
             `).join('');
 
